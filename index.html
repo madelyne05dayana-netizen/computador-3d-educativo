@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprendiendo las partes del computador</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 14px;
+      font-family: Arial, sans-serif;
+      color: #18304b; background: #eef4ff;
+      text-align: center;
+    }
+    h1 { margin: 8px 0; color: #214f91; }
+    p { max-width: 700px; margin: 10px auto 18px; line-height: 1.5; }
+    model-viewer {
+      width: min(100%, 900px); height: 520px; margin: 0 auto;
+      background: white; border-radius: 18px;
+      box-shadow: 0 5px 22px #193b6420;
+    }
+    .hotspot {
+      display: block; border: 0; border-radius: 9px;
+      padding: 8px 11px; background: #1557a6; color: white;
+      font-size: 13px; font-weight: bold; white-space: nowrap;
+      box-shadow: 0 2px 7px #0005; cursor: pointer;
+    }
+    .hotspot span { display: block; font-size: 11px; font-weight: normal; white-space: normal; max-width: 155px; }
+    .hint { font-size: 14px; color: #49627e; }
+    .ar-note { margin-top: 14px; font-weight: bold; color: #214f91; }
+    @media (max-width: 600px) {
+      model-viewer { height: 430px; }
+      body { padding: 16px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💻 Las partes del computador</h1>
+  <p>Explora el computador en 3D. Pulsa los puntos azules para conocer la función de cada componente.</p>
+
+  <model-viewer
+    src="computador_educativo.glb"
+    alt="Modelo 3D de un computador de escritorio"
+    camera-controls
+    auto-rotate
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    shadow-intensity="1"
+    exposure="1"
+    camera-orbit="0deg 70deg 4m"
+    field-of-view="30deg">
+
+    <button class="hotspot" slot="hotspot-monitor"
+      data-position="0 -0.12 2.05" data-normal="0 -1 0"
+      title="El monitor permite visualizar textos, imágenes y videos.">
+      Monitor
+      <span>Muestra información en la pantalla.</span>
+    </button>
+
+    <button class="hotspot" slot="hotspot-teclado"
+      data-position="0 -1.12 0.56" data-normal="0 -1 0"
+      title="El teclado permite escribir e introducir datos.">
+      Teclado
+      <span>Sirve para escribir y dar instrucciones.</span>
+    </button>
+
+    <button class="hotspot" slot="hotspot-mouse"
+      data-position="1.65 -1.15 0.68" data-normal="0 -1 0"
+      title="El mouse permite mover el cursor y seleccionar elementos.">
+      Mouse
+      <span>Mueve el cursor y permite seleccionar.</span>
+    </button>
+
+    <button class="hotspot" slot="hotspot-cpu"
+      data-position="2.0 -0.46 1.05" data-normal="0 -1 0"
+      title="La CPU procesa datos y ejecuta instrucciones.">
+      CPU
+      <span>Procesa la información del computador.</span>
+    </button>
+
+    <button slot="ar-button" class="hotspot">
+      Ver en mi espacio (RA)
+    </button>
+  </model-viewer>
+
+  <p class="hint">Puedes girar el modelo y acercarlo con los dedos. En un celular compatible, pulsa “Ver en mi espacio (RA)”.</p>
+  <p class="ar-note">Proyecto educativo de realidad aumentada.</p>
+</body>
+</html>
